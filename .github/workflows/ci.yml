@@ -1,0 +1,36 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: install python deps
+        run: pip install -r requirements.txt
+
+      - name: compile python
+        run: python -m compileall -q scripts policies
+
+      - name: check javascript syntax
+        run: |
+          node --check js/adapter.js
+          node --check js/autopilot_core.js
+          node --check js/autopilot.js
+
+      - name: dodge simulator smoke test (no browser)
+        run: |
+          python scripts/dodge_train.py --bullets 10 --seconds 3 --tries 1 --budget 20 \
+                 --report /tmp/dodge_report.md
+          test -s /tmp/dodge_report.md
