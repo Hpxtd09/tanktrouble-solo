@@ -1,0 +1,34 @@
+# byte-compiled / caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# virtual envs
+.venv/
+venv/
+env/
+
+# node
+node_modules/
+
+# run artifacts
+*.log
+*.jsonl
+video/
+recordings/
+*.webm
+*.mp4
+replay.html
+auto_test.png
+setup_failed.png
+solo_setup_failed.png
+
+# editors / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# generated measurement dumps
+*_samples.json
